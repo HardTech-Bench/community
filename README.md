@@ -8,7 +8,7 @@ We turn real engineering problems into reproducible tasks. Each task connects a 
 
 ## Contribute
 
-- **Propose a task.** In the community Discord, open one post in `htb-tasks`. Select Robotics, Energy, Industrial, Automotive, Compute or Instruments. Describe the hardware and what should improve.
+- **Propose a task.** [Open the task proposal form](https://github.com/HardTech-Bench/community/discussions/new?category=ideas) or [browse proposals](https://github.com/HardTech-Bench/community/discussions/categories/ideas). See the [sample actuator proposal](https://github.com/HardTech-Bench/community/discussions/1) for the level of detail to include.
 - **Help verify a task.** Suggest a test, reproduce a result or identify a missing physical constraint. See the [review checklist](REVIEW.md).
 - **Discuss an idea.** Use `discussions` for early feedback. [Contact the organizers](mailto:organizers@hardtech-benchmark.com) for access or a private question.
 
