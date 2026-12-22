@@ -1,0 +1,43 @@
+name: Proposal to Discord
+on:
+  discussion:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: "Discussion number to publish or refresh. Leave empty for a read-only connection check."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: proposal-discord-${{ github.event.discussion.number || inputs.number || 'check' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.repository == 'HardTech-Bench/community' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       ((github.event.discussion.category.slug == 'ideas' || github.event.discussion.category.slug == 'task-proposals') &&
+        startsWith(github.event.discussion.title, '[Task Proposal]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Test proposal formatting and delivery
+        run: node --test .github/scripts/proposal.test.mjs
+      - name: Check connection or sync a proposal
+        env:
+          DISCUSSION_NUMBER: ${{ github.event.discussion.number || inputs.number }}
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_PROPOSAL_TAG_ID: ${{ vars.DISCORD_PROPOSAL_TAG_ID }}
+          DISCORD_FORUM_ID: ${{ vars.DISCORD_FORUM_ID }}
+        run: node .github/scripts/sync.mjs

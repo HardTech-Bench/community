@@ -1,0 +1,53 @@
+title: "[Task Proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the title prefix and add the hardware and goal. This post is public. Its title, domain, GitHub username and link will also appear in Discord once connected. For general questions use [General](https://github.com/HardTech-Bench/community/discussions/categories/general).
+        Only submit material you can share publicly. Keep private designs, unreleased test cases, solutions and restricted data out of this form.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - Robotics
+        - Energy
+        - Industrial
+        - Automotive
+        - Compute
+        - Instruments
+    validations:
+      required: true
+  - type: textarea
+    id: challenge
+    attributes:
+      label: Engineering challenge
+      description: What should an AI agent design or improve?
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Human baseline
+      description: Describe the physical prototype, measured results, open sources and licenses. Identify missing evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Design constraints
+      description: Include operating conditions, units, design freedoms and targets.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How can we test performance, reliability, safety, manufacturability and assembly?
+    validations:
+      required: true
+  - type: textarea
+    id: support
+    attributes:
+      label: Support needed
+      description: Which tools or expertise would help?
