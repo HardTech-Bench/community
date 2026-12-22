@@ -17,7 +17,7 @@ export function proposal(d) {
   return {title, domain, number:d.number, author:d.author.login}
 }
 
-export function payload(p, tag, create) {
+export function payload(p, tag, create, domainTags={}) {
   const prefix = '[Task Proposal #' + p.number + '] '
   const url = 'https://github.com/HardTech-Bench/community/discussions/' + p.number
   const data = {
@@ -32,7 +32,9 @@ export function payload(p, tag, create) {
   }
   if (create) {
     data.thread_name = shorten(prefix + p.title,100)
-    if (tag) data.applied_tags = [tag]
+    const ids = [tag,domainTags[p.domain]].filter(Boolean)
+    check(ids.every(snow) && new Set(ids).size===ids.length,'Use distinct, numeric Discord forum tag IDs.')
+    if (ids.length) data.applied_tags = ids
   }
   return data
 }
@@ -44,6 +46,12 @@ export async function webhook(env, send=fetch) {
   const base = 'https://discord.com/api/v10/webhooks/' + match[1] + '/' + match[2]
   const tag = env.DISCORD_PROPOSAL_TAG_ID?.trim()
   check(!tag || snow(tag),'DISCORD_PROPOSAL_TAG_ID must be a numeric tag ID.')
+  let domainTags
+  try { domainTags=JSON.parse(env.DISCORD_DOMAIN_TAGS || '{}') }
+  catch { throw Error('DISCORD_DOMAIN_TAGS must be a JSON object with quoted tag IDs.') }
+  check(domainTags && typeof domainTags==='object' && !Array.isArray(domainTags) &&
+    Object.entries(domainTags).every(([key,id])=>domains.includes(key) && snow(id)),
+    'Check the names and quoted Discord IDs in DISCORD_DOMAIN_TAGS.')
   async function request(path, method, data) {
     let result
     try {
@@ -61,9 +69,17 @@ export async function webhook(env, send=fetch) {
   check(hook.type===1 && hook.guild_id===guild && hook.id===match[1] && snow(hook.channel_id),'Use an incoming webhook on the HardTech-Bench server.')
   check(!env.DISCORD_FORUM_ID || hook.channel_id===env.DISCORD_FORUM_ID.trim(),'Unexpected Discord channel.')
   return {
+    async recover(p,thread) {
+      check(snow(thread),'Supply the numeric Discord forum post ID.')
+      const reply=await request('/messages/'+thread+'?thread_id='+thread,'GET')
+      check(reply.id===thread && reply.channel_id===thread && reply.webhook_id===hook.id &&
+        reply.embeds?.some(e=>e.url==='https://github.com/HardTech-Bench/community/discussions/'+p.number),
+        'This post does not belong to the webhook and Discussion combination.')
+      return {thread,message:reply.id}
+    },
     async publish(p,previous) {
       const path = previous ? '/messages/' + previous.message + '?thread_id=' + previous.thread : '?wait=true'
-      const reply = await request(path,previous?'PATCH':'POST',payload(p,tag,!previous))
+      const reply = await request(path,previous?'PATCH':'POST',payload(p,tag,!previous,domainTags))
       check(snow(reply.channel_id) && reply.channel_id!==hook.channel_id && snow(reply.id) && reply.webhook_id===hook.id,
         'Unexpected response. Check the Discord forum before retrying.')
       if (previous) check(reply.id===previous.message && reply.channel_id===previous.thread,'Unexpected message identity.')
@@ -74,30 +90,40 @@ export async function webhook(env, send=fetch) {
 
 export function state(comments) {
   const matches = comments.filter(c=>c.author?.__typename==='Bot' && ['github-actions','github-actions[bot]'].includes(c.author.login) && c.body.startsWith(marker))
-  check(matches.length<=1,'Multiple delivery records. Review manually.')
-  if (!matches.length) return {}
-  const c = matches[0]
-  const m = c.body.match(/^<!-- htb-discord-v1 (\d{16,21}) (\d{16,21}) -->/)
-  if (m) return {id:c.id,previous:{thread:m[1],message:m[2]}}
-  check(c.body.startsWith(marker+'rejected -->'),'Delivery pending or uncertain. Check Discord before retrying.')
-  return {id:c.id}
+  const records=matches.map(c=>c.body.match(/^<!-- htb-discord-v1 (\d{16,21}) (\d{16,21}) -->/)).filter(Boolean)
+  check(records.length<=1,'Multiple delivery records. Review manually.')
+  if (records.length) return {previous:{thread:records[0][1],message:records[0][2]}}
+  return {pending:matches.some(c=>!c.body.startsWith(marker+'rejected -->'))}
 }
 
-export async function sync(d, comments, save, hook) {
+export function deliveryBody(result) {
+  return marker + result.thread + ' ' + result.message + ' -->\n[Open the Discord discussion](https://discord.com/channels/' + guild + '/' + result.thread + ')'
+}
+
+export function firstAttempt(env) {
+  return env.GITHUB_RUN_ATTEMPT==='1' && (env.GITHUB_EVENT_NAME==='discussion' ||
+    (env.GITHUB_EVENT_NAME==='workflow_dispatch' && env.CONFIRMED_MISSING==='true'))
+}
+
+export async function sync(d, comments, save, hook, options={}) {
   const p = proposal(d)
   if (!p) return 'Skipped non-proposal or closed Discussion.'
-  const {id,previous} = state(comments)
-  // Reserve before sending so that a timeout cannot silently duplicate a thread.
-  const record = previous ? id : await save(id,marker + 'pending -->\nPreparing the Discord forum post.')
-  let result
-  try { result = await hook.publish(p, previous) }
-  catch (e) {
-    if (!previous && e.rejected) await save(record,marker+'rejected -->\nDiscord delivery needs maintainer attention.')
-    throw e
+  const {previous,pending} = state(comments)
+  if (previous) {
+    if (options.thread) {
+      check(previous.thread===options.thread,'A different forum post is already linked.')
+      await hook.recover(p,options.thread)
+      return 'Verified the existing Discord post.'
+    }
+    await hook.publish(p, previous)
+    return 'Updated the existing Discord message.'
   }
-  if (!previous) {
-    const body = marker + result.thread + ' ' + result.message + ' -->\n[Open the Discord discussion](https://discord.com/channels/' + guild + '/' + result.thread + ')'
-    await save(record,body)
-  }
-  return previous ? 'Updated the existing Discord message.' : 'Created the Discord forum post.'
+  // Only the initial creation event may post automatically. A manual retry after an
+  // uncertain delivery must verify the original or explicitly confirm its absence.
+  check(options.thread || (!pending && options.create),'Unlinked delivery. Check Discord before retrying.')
+  const result = options.thread ? await hook.recover(p,options.thread) : await hook.publish(p)
+  console.log('Confirmed Discord thread '+result.thread+' for Discussion #'+p.number)
+  // The integration can add a comment but may not be allowed to edit it.
+  await save(deliveryBody(result))
+  return options.thread ? 'Linked the verified Discord post.' : 'Created the Discord forum post.'
 }

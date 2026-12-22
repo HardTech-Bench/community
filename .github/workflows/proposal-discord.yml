@@ -8,6 +8,14 @@ on:
         description: "Discussion number to publish or refresh. Leave empty for a read-only connection check."
         required: false
         type: string
+      existing_thread:
+        description: "Recover an existing webhook forum post by its numeric thread ID (never creates a post)."
+        required: false
+        type: string
+      confirmed_missing:
+        description: "I checked the forum and no matching post exists. Allow initial creation if unlinked."
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -36,6 +44,9 @@ jobs:
       - name: Check connection or sync a proposal
         env:
           DISCUSSION_NUMBER: ${{ github.event.discussion.number || inputs.number }}
+          EXISTING_THREAD: ${{ inputs.existing_thread }}
+          CONFIRMED_MISSING: ${{ inputs.confirmed_missing }}
+          DISCORD_DOMAIN_TAGS: ${{ vars.DISCORD_DOMAIN_TAGS }}
           GH_TOKEN: ${{ github.token }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_PROPOSAL_TAG_ID: ${{ vars.DISCORD_PROPOSAL_TAG_ID }}

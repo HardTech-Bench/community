@@ -1,4 +1,4 @@
-import {proposal, webhook, sync} from './proposal.mjs'
+import {proposal, webhook, sync, firstAttempt} from './proposal.mjs'
 const env = process.env
 async function graph(query,variables) {
   const r = await fetch('https://api.github.com/graphql',{
@@ -49,13 +49,10 @@ async function main() {
     throw Error('Missing DISCORD_WEBHOOK_URL. Set the Actions secret, then run this workflow again with the Discussion number.')
   }
   const hook=await webhook(env)
-  async function save(id,body) {
-    const field=id?'updateDiscussionComment':'addDiscussionComment'
-    const input=id?'commentId':'discussionId'
-    const query='mutation($id:ID!,$body:String!) { '+field+'(input:{'+input+':$id,body:$body}) { comment { id } } }'
-    const data=await graph(query,{id:id??d.id,body})
-    return data[field].comment.id
+  async function save(body) {
+    const query='mutation($id:ID!,$body:String!) { addDiscussionComment(input:{discussionId:$id,body:$body}) { comment { id } } }'
+    await graph(query,{id:d.id,body})
   }
-  console.log(await sync(d,comments,save,hook))
+  console.log(await sync(d,comments,save,hook,{create:firstAttempt(env),thread:env.EXISTING_THREAD}))
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1})

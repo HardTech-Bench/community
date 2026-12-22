@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {proposal,payload,sync,webhook,state} from './proposal.mjs'
+import {proposal,payload,sync,webhook,state,firstAttempt} from './proposal.mjs'
 
 const d = {number:1,title:'[Task Proposal] [Example] Quadruped Joint Actuator',category:{slug:'ideas'},
   author:{login:'alice'},body:'### Domain\r\n\r\nRobotics\r\n\r\n### Challenge\r\nDO_NOT_FORWARD'}
@@ -10,9 +10,8 @@ const env={DISCORD_WEBHOOK_URL:'https://discord.com/api/webhooks/'+id+'/'+'x'.re
 const author={__typename:'Bot',login:'github-actions[bot]'}
 function ledger(){
   const comments=[]
-  async function save(key,body){
-    if (key) comments.find(c=>c.id===key).body=body
-    else comments.push({id:'test',body,author})
+  async function save(body){
+    comments.push({id:'test',body,author})
     return 'test'
   }
   return {comments,save}
@@ -47,7 +46,7 @@ test('post once, then edit same forum message, ignoring forged delivery records'
   })
   const {comments,save}=ledger()
   comments.push({id:'bad',body:'<!-- htb-discord-v1 pending -->',author:{__typename:'User',login:'github-actions'}})
-  await sync(d,comments,save,dc)
+  await sync(d,comments,save,dc,{create:true})
   await sync(d,comments,save,dc)
   assert.equal(comments.length,2)
   assert.deepEqual(requests.map(r=>r[1]),['POST','PATCH'])
@@ -62,14 +61,40 @@ test('a failed request with an uncertain outcome blocks duplicate delivery',asyn
     if(opt.method==='GET') return Response.json(hook)
     throw Error(url)
   })
-  await assert.rejects(sync(d,comments,save,dc),e=>!e.message.includes('https') && /connection/.test(e.message))
-  await assert.rejects(sync(d,comments,save,dc),/uncertain/)
+  await assert.rejects(sync(d,comments,save,dc,{create:true}),e=>!e.message.includes('https') && /connection/.test(e.message))
+  await assert.rejects(sync(d,comments,save,dc),/Unlinked/)
 })
 test('required forum tag rejection can be retried after fixing configuration',async()=>{
   const {comments,save}=ledger()
   const dc=await webhook(env,async(_,opt)=>opt.method==='GET'?Response.json(hook):new Response('',{status:400}))
-  await assert.rejects(sync(d,comments,save,dc),/400/)
-  await sync(d,comments,save,{publish:async()=>({thread,message:thread})})
+  await assert.rejects(sync(d,comments,save,dc,{create:true}),/400/)
+  await sync(d,comments,save,{publish:async()=>({thread,message:thread})},{create:true})
   assert.equal(comments.length,1)
   assert.equal(state(comments).previous.message,thread)
+})
+test('status and domain IDs are attached on creation only',()=>{
+  const p=proposal(d)
+  assert.deepEqual(payload(p,id,true,{Robotics:forum}).applied_tags,[id,forum])
+  assert.equal(payload(p,id,false,{Robotics:forum}).applied_tags,undefined)
+  assert.deepEqual(payload(p,id,true,{Energy:forum}).applied_tags,[id])
+  assert.throws(()=>payload(p,id,true,{Robotics:id}),/distinct/)
+})
+test('automatic publication is limited to first attempts, never blind retries',()=>{
+  assert(firstAttempt({GITHUB_EVENT_NAME:'discussion',GITHUB_RUN_ATTEMPT:'1'}))
+  assert(!firstAttempt({GITHUB_EVENT_NAME:'discussion',GITHUB_RUN_ATTEMPT:'2'}))
+  assert(!firstAttempt({GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_RUN_ATTEMPT:'1'}))
+})
+test('link an existing webhook post only if it points to this exact proposal',async()=>{
+  const {comments,save}=ledger()
+  comments.push({author,body:'<!-- htb-discord-v1 pending -->'})
+  const dc=await webhook(env,async(url,opt)=>{
+    assert.equal(opt.method,'GET')
+    if(!url.includes('/messages/'))return Response.json(hook)
+    return Response.json({channel_id:thread,id:thread,webhook_id:id,embeds:[{url:'https://github.com/HardTech-Bench/community/discussions/1'}]})
+  })
+  await assert.rejects(sync({...d,number:2},comments,save,dc,{thread}),/does not belong/)
+  await sync(d,comments,save,dc,{thread})
+  await sync(d,comments,save,dc,{thread})
+  assert.equal(comments.length,2)
+  assert.equal(state(comments).previous.thread,thread)
 })
