@@ -52,6 +52,9 @@ export async function webhook(env, send=fetch) {
   check(domainTags && typeof domainTags==='object' && !Array.isArray(domainTags) &&
     Object.entries(domainTags).every(([key,id])=>domains.includes(key) && snow(id)),
     'Check the names and quoted Discord IDs in DISCORD_DOMAIN_TAGS.')
+  const allIDs=[tag,...Object.values(domainTags)].filter(Boolean)
+  check(allIDs.length===new Set(allIDs).size,'Each proposal and domain tag must have a different ID.')
+  function build(p, create) { return payload(p,tag,create,domainTags) }
   async function request(path, method, data) {
     let result
     try {
@@ -69,6 +72,15 @@ export async function webhook(env, send=fetch) {
   check(hook.type===1 && hook.guild_id===guild && hook.id===match[1] && snow(hook.channel_id),'Use an incoming webhook on the HardTech-Bench server.')
   check(!env.DISCORD_FORUM_ID || hook.channel_id===env.DISCORD_FORUM_ID.trim(),'Unexpected Discord channel.')
   return {
+    inspectTags() {
+      const configured=[], missing=[]
+      for (const domain of domains) {
+        const data=build({number:1,domain,title:'Tag preview',author:'example'},true)
+        if (data.applied_tags?.length===2) configured.push(domain)
+        else missing.push(domain)
+      }
+      return {pinned:!!env.DISCORD_FORUM_ID,proposal:!!tag,configured,missing}
+    },
     async recover(p,thread) {
       check(snow(thread),'Supply the numeric Discord forum post ID.')
       const reply=await request('/messages/'+thread+'?thread_id='+thread,'GET')
@@ -79,7 +91,7 @@ export async function webhook(env, send=fetch) {
     },
     async publish(p,previous) {
       const path = previous ? '/messages/' + previous.message + '?thread_id=' + previous.thread : '?wait=true'
-      const reply = await request(path,previous?'PATCH':'POST',payload(p,tag,!previous,domainTags))
+      const reply = await request(path,previous?'PATCH':'POST',build(p,!previous))
       check(snow(reply.channel_id) && reply.channel_id!==hook.channel_id && snow(reply.id) && reply.webhook_id===hook.id,
         'Unexpected response. Check the Discord forum before retrying.')
       if (previous) check(reply.id===previous.message && reply.channel_id===previous.thread,'Unexpected message identity.')

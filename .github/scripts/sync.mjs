@@ -29,8 +29,14 @@ async function main() {
     if (!data.repository?.hasDiscussionsEnabled) throw Error('Enable GitHub Discussions.')
     console.log('Discussions API accessible.')
     if (!env.DISCORD_WEBHOOK_URL) return console.log('::warning::No webhook configured. GitHub checks only.')
-    await webhook(env)
-    return console.log('Verified the HTB webhook without sending a message.')
+    const hook=await webhook(env)
+    const tags=hook.inspectTags()
+    console.log('Verified the HTB webhook without sending a message.')
+    if (!tags.pinned) console.log('::warning::No expected forum ID configured.')
+    if (!tags.proposal) console.log('::warning::The Proposal tag is missing.')
+    if (tags.configured.length) console.log('Tag preview: Proposal + domain for '+tags.configured.join(', '))
+    if (tags.missing.length) console.log('::warning::Missing tag pairs for '+tags.missing.join(', '))
+    return
   }
   if (!/^[1-9]\d{0,8}$/.test(number)) throw Error('Invalid Discussion number.')
   let after=null, d
@@ -49,6 +55,8 @@ async function main() {
     throw Error('Missing DISCORD_WEBHOOK_URL. Set the Actions secret, then run this workflow again with the Discussion number.')
   }
   const hook=await webhook(env)
+  const card=proposal(d)
+  if (hook.inspectTags().missing.includes(card.domain)) console.log('::warning::Incomplete tag mapping for '+card.domain)
   async function save(body) {
     const query='mutation($id:ID!,$body:String!) { addDiscussionComment(input:{discussionId:$id,body:$body}) { comment { id } } }'
     await graph(query,{id:d.id,body})

@@ -98,3 +98,25 @@ test('link an existing webhook post only if it points to this exact proposal',as
   assert.equal(comments.length,2)
   assert.equal(state(comments).previous.thread,thread)
 })
+test('read-only tag preview agrees with the real creation payload for all six domains',async()=>{
+  const domains=['Robotics','Energy','Industrial','Automotive','Compute','Instruments']
+  const tags=Object.fromEntries(domains.map((n,i)=>[n,'20000000000000000'+i]))
+  const cfg={...env,DISCORD_PROPOSAL_TAG_ID:id,DISCORD_DOMAIN_TAGS:JSON.stringify(tags)}
+  let sent=[]
+  const dc=await webhook(cfg,async(_,opt)=>{
+    if(opt.method==='GET')return Response.json(hook)
+    sent.push(JSON.parse(opt.body).applied_tags)
+    return Response.json({channel_id:thread,id:thread,webhook_id:id})
+  })
+  assert.deepEqual(dc.inspectTags(),{pinned:true,proposal:true,configured:domains,missing:[]})
+  assert.equal(sent.length,0)
+  for(const domain of domains)await dc.publish({...proposal(d),domain})
+  assert.deepEqual(sent,domains.map(domain=>[id,tags[domain]]))
+  await assert.rejects(webhook({...cfg,DISCORD_PROPOSAL_TAG_ID:tags.Robotics}),/different ID/)
+})
+test('missing domain tags are identified without creating a thread',async()=>{
+  const dc=await webhook({...env,DISCORD_PROPOSAL_TAG_ID:id,DISCORD_DOMAIN_TAGS:JSON.stringify({Robotics:thread})},
+    async(_,opt)=>{assert.equal(opt.method,'GET'); return Response.json(hook)})
+  assert.deepEqual(dc.inspectTags().configured,['Robotics'])
+  assert.equal(dc.inspectTags().missing.length,5)
+})
