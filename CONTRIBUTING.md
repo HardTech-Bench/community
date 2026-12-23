@@ -1,6 +1,6 @@
 # Contributing to HardTech-Bench
 
-[Worked example](examples/actuator.md) · [Offline worksheet](examples/proposal.html) · [Open the GitHub form](https://hardtech-bench.com/propose)
+[Worked example](examples/actuator.md) · [Offline worksheet](examples/proposal.html) · [Propose a task](https://hardtech-bench.com/contribute)
 
 ## Start with hardware
 
@@ -18,7 +18,11 @@ For your own unpublished hardware, [ask the organizers](mailto:organizers@hardte
 
 ## Propose one task
 
-[Open the task proposal form on GitHub](https://github.com/HardTech-Bench/community/discussions/new?category=ideas). Sign in and keep the `[Task Proposal]` title prefix. Choose one domain from Robotics, Energy, Industrial, Automotive, Compute and Instruments. For scientific instruments, select **Instruments**. Discord displays it as **Sci-instrument**.
+1. [Fill in the questionnaire](https://hardtech-bench.com/contribute). Answer eight required prompts. Requests for help are optional. Choose Robotics, Energy, Industrial, Automotive, Compute or Instruments. Discord labels Instruments as **Sci-instrument**.
+2. Choose **Sign in with GitHub**. Authorize **HTB Proposals** if prompted. The draft returns in the same browser tab. Signing in alone does not publish anything.
+3. Check the preview and GitHub username. Click **Submit proposal** once. The site adds the `[Task Proposal]` prefix and creates a public Discussion under your name. Follow the numbered link to review it.
+
+If the submission status is unclear, [check Discussions](https://github.com/HardTech-Bench/community/discussions) before retrying. The [manual GitHub form](https://hardtech-bench.com/propose) is an alternative if you prefer to post directly on GitHub. Use only one submission method.
 
 To draft offline, [download the worksheet](https://github.com/HardTech-Bench/community/raw/refs/heads/main/examples/proposal.html) and open it in a browser. Try **Load the actuator example**. Save a Markdown draft or copy each field into GitHub. This step is optional.
 

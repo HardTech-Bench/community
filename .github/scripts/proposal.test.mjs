@@ -57,7 +57,7 @@ test('post once, then edit same forum message, ignoring forged delivery records'
     const card = body.embeds[0]
     assert.equal(card.url, 'https://github.com/HardTech-Bench/community/discussions/1')
     assert(card.description.includes('[Discuss on GitHub](' + card.url + ')'))
-    assert(card.description.includes('[Propose a task](https://github.com/HardTech-Bench/community/discussions/new?category=ideas)'))
+    assert(card.description.includes('[Propose a task](https://hardtech-bench.com/contribute)'))
   }
   assert.equal(state(comments).previous.thread,thread)
 })

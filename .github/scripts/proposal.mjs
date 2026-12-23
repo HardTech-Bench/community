@@ -26,7 +26,7 @@ export function payload(p, tag, create, domainTags={}) {
       title:shorten(prefix + p.title,256), url, color:0x323b49,
       fields:[{name:'Domain',value:p.domain,inline:true},
               {name:'Submitted by',value:p.author,inline:true}],
-      description:'[Discuss on GitHub](' + url + ') · [Propose a task](https://github.com/HardTech-Bench/community/discussions/new?category=ideas)',
+      description:'[Discuss on GitHub](' + url + ') · [Propose a task](https://hardtech-bench.com/contribute)',
       footer:{text:'HardTech-Bench · Community proposals'}
     }]
   }

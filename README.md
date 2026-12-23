@@ -4,11 +4,11 @@
 
 We turn real engineering problems into reproducible tasks. Each task connects a physical human baseline, a design brief, an agent sandbox and an independent evaluation.
 
-**[Propose a task](https://github.com/HardTech-Bench/community/discussions/new?category=ideas)** · [Website](https://hardtech-bench.com/) · [Contributor guide](CONTRIBUTING.md) · [Worked example](examples/actuator.md) · [Governance](https://hardtech-bench.com/governance)
+**[Propose a task](https://hardtech-bench.com/contribute)** · [Website](https://hardtech-bench.com/) · [Contributor guide](CONTRIBUTING.md) · [Worked example](examples/actuator.md) · [Governance](https://hardtech-bench.com/governance)
 
 ## Contribute
 
-- **Propose a task.** Sign in to GitHub, keep the `[Task Proposal]` prefix and choose one domain. Submit once. Your public proposal appears in [Ideas](https://github.com/HardTech-Bench/community/discussions/categories/ideas), and Discord shares a link in `#htb-task-proposals`. See the [actuator proposal](https://github.com/HardTech-Bench/community/discussions/1) for an example.
+- **Propose a task.** Complete the website questionnaire, sign in with GitHub and check your username. Click **Submit proposal** once. Your public proposal appears in [Ideas](https://github.com/HardTech-Bench/community/discussions/categories/ideas), and Discord shares a link in `#htb-task-proposals`. See the [actuator proposal](https://github.com/HardTech-Bench/community/discussions/1) for an example.
 - **Help verify a task.** Suggest a test, reproduce a result or identify a missing physical constraint. See the [review checklist](REVIEW.md).
 - **Discuss an idea.** Ask for early feedback in [General](https://github.com/HardTech-Bench/community/discussions/categories/general). [Contact the organizers](mailto:organizers@hardtech-benchmark.com) for access or a private question.
 
