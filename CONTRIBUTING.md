@@ -2,7 +2,7 @@
 
 ## Propose one task
 
-[Start a Discussion in Ideas](https://github.com/HardTech-Bench/community/discussions/new?category=ideas). Keep the `[Task Proposal]` title prefix and select one domain. The form is public. The Discord relay shares only the title, domain, GitHub username and link in `htb-tasks`. Leave the technical discussion on GitHub so reviewers can find it. There is no need to post the same proposal twice.
+[Start a Discussion in Ideas](https://github.com/HardTech-Bench/community/discussions/new?category=ideas). Keep the `[Task Proposal]` title prefix and select one domain. The form is public. The Discord relay shares only the title, domain, GitHub username and link in `htb-task-proposals`. Leave the technical discussion on GitHub so reviewers can find it. There is no need to post the same proposal twice.
 
 [See an example](https://github.com/HardTech-Bench/community/discussions/1). Use [General](https://github.com/HardTech-Bench/community/discussions/categories/general) for questions.
 
