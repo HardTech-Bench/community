@@ -4,7 +4,7 @@
 
 We turn real engineering problems into reproducible tasks. Each task connects a physical human baseline, a design brief, an agent sandbox and an independent evaluation.
 
-**[Propose a task](https://github.com/HardTech-Bench/community/discussions/new?category=ideas)** · [Website](https://hardtech-bench.com/) · [Worked example](https://hardtech-bench.com/example) · [Governance](https://hardtech-bench.com/governance)
+**[Propose a task](https://github.com/HardTech-Bench/community/discussions/new?category=ideas)** · [Website](https://hardtech-bench.com/) · [Contributor guide](CONTRIBUTING.md) · [Worked example](examples/actuator.md) · [Governance](https://hardtech-bench.com/governance)
 
 ## Contribute
 
@@ -15,5 +15,9 @@ We turn real engineering problems into reproducible tasks. Each task connects a 
 The [contributor guide](CONTRIBUTING.md) explains what to share at each stage. This repository holds community documentation. Unreleased tasks, solutions and evaluation runs stay in private workspaces.
 
 ## Start with the actuator
+
+[Walk through the example](examples/actuator.md) · [Draft a proposal offline](examples/proposal.html) · [Read the source thesis](https://dspace.mit.edu/handle/1721.1/118671)
+
+Download the HTML file and open it locally to load the example or draft your own Discussion. The page sends nothing to GitHub.
 
 In the [quadruped joint example](https://hardtech-bench.com/example), the physical prototype runs at 24 V. A separate 48 V design has been evaluated in simulation. To compare hardware fairly we need measurements at matched voltage, speed, cooling and duty cycle. A reference to a published test is a useful first contribution.

@@ -3,7 +3,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Keep `[Task Proposal]` at the start of your title and add the hardware and goal. See the [actuator example](https://github.com/HardTech-Bench/community/discussions/1).
+        Start with a public hardware source, one reported result and one thing you want to improve. Mark missing evidence explicitly. You can request help with CAD, simulation or testing.
+        Keep `[Task Proposal]` at the start of your title and add the hardware and goal. See the [worked example](https://github.com/HardTech-Bench/community/blob/main/examples/actuator.md).
         Submit once. This Discussion is public. Discord automatically shares its title, domain, your GitHub username and a link in `#htb-task-proposals`. Keep feedback here on GitHub.
         Only submit material you can share publicly. Keep private designs, unreleased test cases, solutions and restricted data out of this form.
   - type: dropdown
@@ -24,32 +25,41 @@ body:
     id: challenge
     attributes:
       label: Engineering challenge
-      description: What should an AI agent design or improve?
+      description: What can an agent change? Choose the primary metric and say which direction wins among designs that meet every limit.
     validations:
       required: true
   - type: textarea
     id: baseline
     attributes:
+      placeholder: |
+        Source — author, title, year, URL, page/table or test ID, license
+        Hardware — revision, included parts and test conditions
+        Evidence — result with units, method, repeats and uncertainty if known
+        Gaps — missing measurements or permissions
       label: Human baseline
-      description: Describe the physical prototype, measured results, open sources and licenses. Identify missing evidence.
+      description: Identify the build, public source and license. Give one result with units and conditions. Label it as measured, published specification or simulated. What is missing for a matched comparison?
     validations:
       required: true
   - type: textarea
     id: constraints
     attributes:
       label: Design constraints
-      description: Include operating conditions, units, design freedoms and targets.
+      description: What must stay fixed? Include the system boundary, operating point, units and hard limits. Keep design targets separate from observations.
     validations:
       required: true
   - type: textarea
     id: verification
     attributes:
+      placeholder: |
+        Both designs will be tested under …
+        Reject a design if … even when …
+        Physical tests still needed …
       label: Verification
-      description: How can we test performance, reliability, safety, manufacturability and assembly?
+      description: How would both designs be tested fairly? Name one failure the check must catch. Flag uncertainty and any open safety, reliability, manufacturing or assembly questions.
     validations:
       required: true
   - type: textarea
     id: support
     attributes:
       label: Support needed
-      description: Which tools or expertise would help?
+      description: What can you contribute yourself? Which measurement, tool or collaborator would help you finish?

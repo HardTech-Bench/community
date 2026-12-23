@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From hardware to a task · HardTech-Bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf8;color:#191918;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1190px;margin:auto;padding:0 4vw 64px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #ccc;padding:22px 0}small,.num{font:12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:#595954}h1{font-size:clamp(36px,5vw,64px);line-height:1.03;letter-spacing:-.054em;margin:44px 0 15px}p{margin:8px 0 18px;max-width:710px;color:#51514d}a{color:inherit;text-underline-offset:4px}button,.link{background:#fff;border:1px solid #cfcfca;padding:10px 15px;border-radius:7px;line-height:1.25;font-family:inherit;font-size:14px;font-weight:550;cursor:pointer;color:#181817;text-decoration:none}button:hover,.link:hover{background:#e6e6df}.black{background:#1d1d1a;color:#fff}.black:hover{background:#474746}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5%;align-items:start;margin:36px 0 0}section,footer{border-top:1px solid #ccc;padding:18px 0 30px}h2{font-size:22px;letter-spacing:-.035em;margin:0 0 14px}label{display:block;font-weight:600;font-size:15px;margin:17px 0 6px}input,select,textarea{min-width:0;max-width:100%;width:100%;background:#fff;border:1px solid #cfceca;padding:10px 12px;border-radius:6px;font:inherit;color:inherit}textarea{resize:vertical;field-sizing:content;min-height:83px;vertical-align:top}aside{position:sticky;top:14px;border:1px solid #dcdcd6;padding:22px;border-radius:12px;background:white}#preview{overflow:auto;max-height:45vh;margin:12px 0 18px}article{border-bottom:1px solid #ebebe6;padding:10px 0}article div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#43433e;margin:4px 0}article button{font-size:12px;padding:3px 8px}#status{padding:10px 12px;background:#f8f0d9;color:#6a4c0c;border-radius:6px;font-size:14px}aside p,section p{font-size:14px}li{margin:10px 0}code{overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #22609a} @media(max-width:800px){.grid{display:block}aside{position:static;margin-bottom:28px}#preview{max-height:none}main{padding:0 5vw 36px}}
+</style>
+<main>
+<header><strong>HardTech-Bench</strong><small>Contributor guide &nbsp; / &nbsp; Proposal</small></header>
+<h1>From hardware to a task</h1>
+<p>Start with one piece of hardware, one result and one thing an AI agent could improve. If a measurement is missing, say what you need. You can ask for help with simulation and scoring.</p>
+<div class="line"><button id="example">Load the actuator example</button><a href="#draft">Preview draft ↓</a><small>Local draft · No uploads or autosave</small></div>
+<div class="grid"><div id="fields">
+<section><h2><span class="num">01 &nbsp;</span> What did you build or find?</h2>
+<p>Use public, authorized material only. If the source or rights are unclear, ask the organizers before sharing details.</p>
+<label for="title">Hardware and goal</label><input id="title" placeholder="e.g. Reduce pump power at a fixed flow rate">
+<label for="domain">Domain</label><select id="domain"><option value="">Choose a domain</option><option>Robotics</option><option>Energy</option><option>Industrial</option><option>Automotive</option><option>Compute</option><option>Instruments</option></select>
+<label for="source">Source, hardware revision and license</label><textarea id="source" placeholder="Link to a public report or open design. Identify the exact table, version and reuse rights."></textarea>
+<label for="kind">What is the strongest evidence you have?</label><select id="kind"><option value="">Choose an evidence type</option><option>Tested hardware under matched conditions</option><option>Physical prototype under different conditions</option><option>Published specification only</option><option>Simulation only</option><option>Evidence still needed</option></select>
+<label for="result">One result with units and test conditions</label><textarea id="result" placeholder="What was measured, on which assembly, at which operating point? Include repeats and uncertainty if known. Mark gaps explicitly."></textarea></section>
+<section><h2><span class="num">02 &nbsp;</span> What would count as better?</h2>
+<label for="goal">Design freedom and primary objective</label><textarea id="goal" placeholder="The agent may change __. Among passing designs, rank by __. Higher or lower?"></textarea>
+<label for="limits">Fixed interfaces, operating point and limits</label><textarea id="limits" placeholder="Include the system boundary and units. Separate required limits from measured results."></textarea>
+<label for="test">How would you catch a bad design?</label><textarea id="test" placeholder="Describe a fair test, one attractive design that must fail, and what still needs a bench test. Consider safety, reliability, manufacturing and assembly."></textarea></section>
+<section><h2><span class="num">03 &nbsp;</span> Who could help?</h2>
+<label for="support">What can you contribute? What is missing?</label><textarea id="support" placeholder="I can explain the test rig. I need help implementing the simulator and finding an independent reviewer."></textarea></section>
+</div><aside id="draft"><div class="line"><strong>GitHub Discussion draft</strong><small id="count"></small></div>
+<p>Review each public field. Copy the title once, keeping a single [Task Proposal] prefix. Choose the domain on GitHub.</p>
+<div id="status" role="status"></div><div id="preview"></div>
+<div class="line"><button id="download" class="black">Save draft .md</button><a class="link" href="https://hardtech-bench.com/propose" rel="noopener noreferrer" target="_blank">Open form ↗</a></div>
+<p style="margin:12px 0 0">Opening the form sends no draft data. Nothing here submits a proposal.</p></aside></div>
+<footer><h2>After you submit</h2><ol>
+<li>Discuss the proposal and request Committee review in the GitHub Discussion. Discord mirrors it in <b>#htb-task-proposals</b>. Use your own proposal thread. Example #1 is read-only for account linking and workspace creation.</li>
+<li>In that thread, run <code>/link github:YOUR_LOGIN</code>. If prompted, create a Secret Gist named <code>htb.txt</code> containing only the proof string. Run <code>/link github:YOUR_LOGIN gist:GIST_ID</code> in the same thread, then delete the Gist. Never put credentials or project files in it.</li>
+<li>Agree on data rights, design scope, metric, roles and credit. After Committee approval, accept your private GitHub invitation. Keep unpublished designs, tests and solutions there. A private repository does not grant reuse rights.</li>
+<li>Develop on a branch. Ask for early feedback privately. Before technical review, document the reference run, two rejected designs, an equivalent design, offline reproducibility, model trial and remaining limits. Open a pull request to your workspace’s main branch. Independent verification uses a fixed revision.</li></ol>
+<a href="https://github.com/HardTech-Bench/community/blob/main/CONTRIBUTING.md">Community guide ↗</a> &nbsp; <a href="https://hardtech-bench.com/example">Actuator evidence ↗</a> &nbsp; <a href="https://github.com/HardTech-Bench/community/blob/main/examples/actuator.md">Worked example ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), ids=['title','domain','source','kind','result','goal','limits','test','support'];
+const read=id=>el(id).value.trim(), example=[
+'Quadruped joint actuator for a 48 V system','Robotics',
+'Benjamin G. Katz (2018), A Low Cost Modular Actuator for Dynamic Robots, MIT S.M. thesis, p. 25, Table 2.2. https://dspace.mit.edu/handle/1721.1/118671 Citation only. No redistribution rights assumed.',
+'Physical prototype under different conditions',
+'The prototype (speed rated at 24 V) has a reported mass of 480 g and a maximum torque of 17 N·m. These published specifications do not establish a matched 48 V measurement. Uncertainty is unknown. The 48 V reference is simulated.',
+'Redesign the motor and transmission. Among feasible designs, maximize a composite of normalized peak torque density (40%), low reflected inertia (35%) and winding thermal headroom (25%).',
+'48 V nominal. Continuous output ≥11 N·m. At 40 V, deliver at least 32 N·m at 8 rad/s through a 3 s hot burst starting from continuous duty at 40 °C ambient. Total module mass ≤ 680 g including electronics. Envelope Ø100 × 40 mm.',
+'Use the same load, cooling and mass boundary. Reject a light module that misses hot torque or has an inaccessible fastener. Check thermal limits, repeated duty and assembly access. Require matched bench tests and uncertainty estimates for physical claims.',
+'I can help translate published specifications. I need comparable 48 V measurements and an independent review of the comparison protocol.'
+];
+function entries(){
+return [['Title','[Task Proposal] '+read('title').replace(/^(\[Task Proposal\]\s*)+/i,'')],['Domain',read('domain')],['Engineering challenge',read('goal')],['Human baseline',[read('source'),read('kind'),read('result')].filter(Boolean).join('\n\n')],['Design constraints',read('limits')],['Verification',read('test')],['Support needed',read('support')]]
+}
+function refresh(){
+el('count').textContent=ids.slice(0,8).filter(read).length+' / 8 prompts';
+el('status').textContent=el('kind').selectedIndex===1?'Candidate baseline. Review revision, test protocol and uncertainty before making a physical comparison.':'A proposal can identify missing evidence. A physical comparison still needs matched measurements.';
+el('preview').replaceChildren();
+for(const [key,value] of entries()){
+const row=document.createElement('article'),head=document.createElement('header'),body=document.createElement('div');
+head.style.cssText='padding:0;border:0;font-size:14px;font-weight:600';head.textContent=key;body.textContent=value||'—';
+if(value && key!=='Domain' && (key!=='Title'||read('title'))){
+const copy=document.createElement('button');copy.textContent='Copy';copy.onclick=async()=>{try{await navigator.clipboard.writeText(value);copy.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(body);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copy.textContent='Press ⌘C / Ctrl+C'}};head.append(copy)}
+row.append(head,body);el('preview').append(row)}
+}
+el('fields').oninput=refresh;
+el('example').onclick=()=>{if(ids.some(read)&&!confirm('Replace this draft with the public example?'))return;ids.forEach((id,i)=>el(id).value=example[i]);refresh();el('preview').scrollTop=0};
+el('download').onclick=()=>{const a=document.createElement('a');a.download='HTB-proposal-draft.md';a.href=URL.createObjectURL(new Blob([entries().map(([k,v])=>'### '+k+'\n\n'+(v||'—')).join('\n\n')+'\n'],{type:'text/markdown'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};refresh();
+</script></html>
