@@ -53,6 +53,12 @@ test('post once, then edit same forum message, ignoring forged delivery records'
   assert(requests[0][0].endsWith('?wait=true') && requests[0][2].thread_name)
   assert(requests[1][0].endsWith('/messages/'+thread+'?thread_id='+thread))
   assert(!requests[1][2].thread_name)
+  for (const [, , body] of requests) {
+    const card = body.embeds[0]
+    assert.equal(card.url, 'https://github.com/HardTech-Bench/community/discussions/1')
+    assert(card.description.includes('[Discuss on GitHub](' + card.url + ')'))
+    assert(card.description.includes('[Propose a task](https://github.com/HardTech-Bench/community/discussions/new?category=ideas)'))
+  }
   assert.equal(state(comments).previous.thread,thread)
 })
 test('a failed request with an uncertain outcome blocks duplicate delivery',async()=>{

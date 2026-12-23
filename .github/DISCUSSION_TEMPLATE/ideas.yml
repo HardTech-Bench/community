@@ -3,12 +3,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Keep the title prefix and add the hardware and goal. This post is public. Its title, domain, GitHub username and link will also appear in Discord once connected. For general questions use [General](https://github.com/HardTech-Bench/community/discussions/categories/general).
+        Keep `[Task Proposal]` at the start of your title and add the hardware and goal. See the [actuator example](https://github.com/HardTech-Bench/community/discussions/1).
+        Submit once. This Discussion is public. Discord automatically shares its title, domain, your GitHub username and a link in `#htb-task-proposals`. Keep feedback here on GitHub.
         Only submit material you can share publicly. Keep private designs, unreleased test cases, solutions and restricted data out of this form.
   - type: dropdown
     id: domain
     attributes:
       label: Domain
+      description: Choose one. Instruments appears as Sci-instrument on Discord.
       options:
         - Robotics
         - Energy
