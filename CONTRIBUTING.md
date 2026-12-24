@@ -48,9 +48,9 @@ Include a source line with author, title, year, URL or DOI, exact page and table
 
 1. Discuss the public summary. Request Committee review when the proposal is ready.
 2. Run `/link` in **your own** Discord proposal thread. Select **Connect GitHub** in the private reply. Authorize **HTB Identity** with the GitHub account that submitted the proposal. Check both usernames and select **Link accounts**. Never share the private link. It expires in 10 minutes. Already linked members can skip this step. The shared example is read-only.
-3. Agree on scope, the primary metric, rights, credit and who will implement the checks. After Committee approval, accept the GitHub invitation to your private workspace.
+3. Agree on scope, the primary metric, rights, credit and who will implement the checks. After Committee approval, run `/link` again in the same thread. Select **View invitation**, accept on GitHub, then choose **Open workspace**. Keep both links private.
 4. Start a branch in your workspace. Use its README to create the task and fill in `BRIEF.md`. Link the proposal instead of retyping it. Open a private pull request against `main`. Follow its contribution guide. Ask privately for early feedback on drafts. Mark your PR ready for review when the reference, failure cases and model trial are documented. Report model assistance, relevant interests and the limits of the evidence.
-5. Reviewers examine the engineering assumptions and independently reproduce the checks. The Committee records the decision and organizers integrate accepted changes.
+5. Reviewers examine the engineering assumptions and independently reproduce the checks. See the [verification statuses and report format](REVIEW.md#independent-verification). The Committee records the decision and organizers integrate accepted changes.
 
 Approval to develop a proposal does not imply inclusion in a benchmark release. Record who contributed the design, software, validation and writing. Discuss credit and authorship with the organizers before publication.
 

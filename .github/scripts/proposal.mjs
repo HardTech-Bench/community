@@ -117,7 +117,7 @@ export function deliveryBody(result, p) {
     '**Proposal received.** Thanks for contributing, @' + p.author + '! Your proposal is public and awaiting review.',
     '1. [Open your Discord thread](' + link + ') and run `/link`. Select **Connect GitHub** and authorize **HTB Identity** as @' + p.author + '. Check both usernames and select **Link accounts**.',
     '2. Keep feedback here. When ready, reply here to request Committee review. Include any help you need.',
-    '3. After approval, look for a private GitHub workspace invitation and begin with `BRIEF.md`.',
+    '3. After approval, run `/link` again in your thread. Select **View invitation**, accept on GitHub, then choose **Open workspace** and start with `BRIEF.md`.',
     '',
     '[Contributor guide](https://github.com/HardTech-Bench/community/blob/main/CONTRIBUTING.md) · [Worked example](https://hardtech-bench.com/example)  ',
     'Keep private designs, credentials and hidden tests out of public posts.'
