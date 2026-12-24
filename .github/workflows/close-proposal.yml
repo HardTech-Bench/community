@@ -1,0 +1,23 @@
+name: Close reviewed proposal
+on:
+  repository_dispatch:
+    types: [htb-close-proposal]
+permissions:
+  contents: read
+  discussions: write
+concurrency:
+  group: close-proposal-${{ github.event.client_payload.number }}
+  cancel-in-progress: false
+jobs:
+  close:
+    if: github.repository == 'HardTech-Bench/community' && github.event.sender.id == 372597691 && github.event.sender.login == 'htb-steward[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Verify the mirrored post, reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/close.mjs
