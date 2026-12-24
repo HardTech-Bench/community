@@ -126,3 +126,18 @@ test('missing domain tags are identified without creating a thread',async()=>{
   assert.deepEqual(dc.inspectTags().configured,['Robotics'])
   assert.equal(dc.inspectTags().missing.length,5)
 })
+test('one personalized receipt, stable binding, no raw title, credentials or task body', async()=>{
+  const {comments,save}=ledger()
+  const current={...d,number:20,title:'[Task Proposal] @everyone test'}
+  const dc={publish:async()=>({thread,message:thread})}
+  await sync(current,comments,save,dc,{create:true})
+  await sync(current,comments,save,dc)
+  assert.equal(comments.length,1)
+  assert.equal(state(comments).previous.thread,thread)
+  assert.match(comments[0].body,/Proposal received.*@alice/)
+  assert.match(comments[0].body,/\/link github:alice/)
+  assert.doesNotMatch(comments[0].body,/DO_NOT_FORWARD|@everyone/)
+  const other=ledger()
+  await sync(d,other.comments,other.save,dc,{create:true})
+  assert.doesNotMatch(other.comments[0].body,/\/link|@alice/)
+})

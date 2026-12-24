@@ -108,8 +108,20 @@ export function state(comments) {
   return {pending:matches.some(c=>!c.body.startsWith(marker+'rejected -->'))}
 }
 
-export function deliveryBody(result) {
-  return marker + result.thread + ' ' + result.message + ' -->\n[Open the Discord discussion](https://discord.com/channels/' + guild + '/' + result.thread + ')'
+export function deliveryBody(result, p) {
+  const link = 'https://discord.com/channels/' + guild + '/' + result.thread
+  const receipt = marker + result.thread + ' ' + result.message + ' -->\n'
+  if(p.number===1 || /\[example\]/i.test(p.title))
+    return receipt + '[View the example on Discord](' + link + '). To propose your own task, [start a new draft](https://hardtech-bench.com/contribute).'
+  return receipt + [
+    '**Proposal received.** Thanks for contributing, @' + p.author + '! Your proposal is public and awaiting review.',
+    '1. [Open your Discord thread](' + link + ') and run `/link github:' + p.author + '`. Follow the private instructions to verify your account.',
+    '2. Keep feedback here. When ready, reply here to request Committee review. Include any help you need.',
+    '3. After approval, look for a private GitHub workspace invitation and begin with `BRIEF.md`.',
+    '',
+    '[Contributor guide](https://github.com/HardTech-Bench/community/blob/main/CONTRIBUTING.md) · [Worked example](https://hardtech-bench.com/example)  ',
+    'Keep private designs, credentials and hidden tests out of public posts.'
+  ].join('\n')
 }
 
 export function firstAttempt(env) {
@@ -136,6 +148,6 @@ export async function sync(d, comments, save, hook, options={}) {
   const result = options.thread ? await hook.recover(p,options.thread) : await hook.publish(p)
   console.log('Confirmed Discord thread '+result.thread+' for Discussion #'+p.number)
   // The integration can add a comment but may not be allowed to edit it.
-  await save(deliveryBody(result))
+  await save(deliveryBody(result,p))
   return options.thread ? 'Linked the verified Discord post.' : 'Created the Discord forum post.'
 }
