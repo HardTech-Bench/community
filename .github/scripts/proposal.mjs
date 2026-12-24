@@ -115,7 +115,7 @@ export function deliveryBody(result, p) {
     return receipt + '[View the example on Discord](' + link + '). To propose your own task, [start a new draft](https://hardtech-bench.com/contribute).'
   return receipt + [
     '**Proposal received.** Thanks for contributing, @' + p.author + '! Your proposal is public and awaiting review.',
-    '1. [Open your Discord thread](' + link + ') and run `/link github:' + p.author + '`. Follow the private instructions to verify your account.',
+    '1. [Open your Discord thread](' + link + ') and run `/link`. Select **Connect GitHub** and authorize **HTB Identity** as @' + p.author + '. Check both usernames and select **Link accounts**.',
     '2. Keep feedback here. When ready, reply here to request Committee review. Include any help you need.',
     '3. After approval, look for a private GitHub workspace invitation and begin with `BRIEF.md`.',
     '',

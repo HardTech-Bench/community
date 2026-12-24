@@ -135,7 +135,7 @@ test('one personalized receipt, stable binding, no raw title, credentials or tas
   assert.equal(comments.length,1)
   assert.equal(state(comments).previous.thread,thread)
   assert.match(comments[0].body,/Proposal received.*@alice/)
-  assert.match(comments[0].body,/\/link github:alice/)
+  assert.match(comments[0].body,/\/link`.*Connect GitHub.*@alice.*Link accounts/)
   assert.doesNotMatch(comments[0].body,/DO_NOT_FORWARD|@everyone/)
   const other=ledger()
   await sync(d,other.comments,other.save,dc,{create:true})

@@ -47,7 +47,7 @@ Include a source line with author, title, year, URL or DOI, exact page and table
 ## Develop and review
 
 1. Discuss the public summary. Request Committee review when the proposal is ready.
-2. In the Discord thread for **your** proposal, run `/link github:YOUR_LOGIN`. If prompted, create a [Secret Gist](https://gist.github.com/) named `htb.txt` containing only the proof string. In that same thread run `/link github:YOUR_LOGIN gist:GIST_ID` using the final segment of the Gist URL. Delete the Gist after confirmation. Never include tokens, passwords or project data. The shared example cannot be used for account linking.
+2. Run `/link` in **your own** Discord proposal thread. Select **Connect GitHub** in the private reply. Authorize **HTB Identity** with the GitHub account that submitted the proposal. Check both usernames and select **Link accounts**. Never share the private link. It expires in 10 minutes. Already linked members can skip this step. The shared example is read-only.
 3. Agree on scope, the primary metric, rights, credit and who will implement the checks. After Committee approval, accept the GitHub invitation to your private workspace.
 4. Start a branch in your workspace. Use its README to create the task and fill in `BRIEF.md`. Link the proposal instead of retyping it. Open a private pull request against `main`. Follow its contribution guide. Ask privately for early feedback on drafts. Mark your PR ready for review when the reference, failure cases and model trial are documented. Report model assistance, relevant interests and the limits of the evidence.
 5. Reviewers examine the engineering assumptions and independently reproduce the checks. The Committee records the decision and organizers integrate accepted changes.
